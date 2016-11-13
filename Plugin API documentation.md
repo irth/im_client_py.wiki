@@ -30,6 +30,8 @@ init
 	* `-32602: Invalid method parameter(s).` - you forgot about some parameters
 	* `100: Incorrect secret.` - the secret that you provided is incorrect.
 
+**You can't send any other requests until you receive the "success" response!**
+
 Request example:
 ```
 {
