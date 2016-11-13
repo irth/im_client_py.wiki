@@ -52,3 +52,38 @@ Response example:
     "result": "success"
 }
 ```
+
+
+## Events
+
+The server acts mainly as a gateway that plugins use to talk to each other. The communications happens via events. A plugin can `subscribe` to an event, or `emit` it.
+
+subscribe
+---------
+* **Purpose:** subscribe to an event (after subscribing the server will push the events to you)
+* **Parameters:**
+	* `name` - the event name
+* **Response:**
+	* `result == "success"`
+* **Errors:**
+	* No errors (yet) 
+
+Request example:
+```
+{
+	"jsonrpc": "2.0",
+    "method": "subscribe",
+    "params": {
+        "name": "ExampleEvent"
+    },
+    "id": 1337
+}
+```
+Response example:
+```
+{
+	"jsonrpc": "2.0",
+    "id": 1337,
+    "result": "success"
+}
+```
