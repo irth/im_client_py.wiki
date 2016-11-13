@@ -39,7 +39,7 @@ Request example:
     "method": "init",
     "params": {
     	"secret": "hardcoded_secret",
-        "name": "AwesomePlugin
+        "name": "AwesomePlugin"
     },
     "id": 123
 }
