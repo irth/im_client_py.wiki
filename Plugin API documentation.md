@@ -1,0 +1,52 @@
+# Plugin API
+
+## Security
+There's not much yet. Plugins provide a secret key on connection, but it is hardcoded in the server ATM. 
+I plan to support encryption and per-plugin keys.
+
+
+## Protocol
+The plugin API uses [JSON-RPC version 2](http://www.jsonrpc.org/specification) encoded via [netstrings](https://en.wikipedia.org/wiki/Netstring). 
+
+The plugin connects to the server via a TCP socket (TODO: unix sockets). Then it takes a JSON-RPC message, encodes it as a utf-8 netstring and just writes it to the socket. No newlines, no whatever. Just flush it I guess.
+
+The server can also send JSON-RPC requests to the clients, so you need to listen for messages too.
+
+**The server does _not_ support JSON-RPC batch requests.**
+
+
+## Authentication
+Before the plugin is allowed to do anything, it needs to call `init`.
+
+init
+----
+* **Purpose:** authenticate to the server
+* **Parameters:** 
+	* `secret` - the (currently hardcoded) secret key. In the final version it'll be specified in the server config.
+	* `name` - plugin's name
+* **Response:**
+	* `result == "success"` if everything went fine
+* **Errors:**
+	* `-32602: Invalid method parameter(s).` - you forgot about some parameters
+	* `100: Incorrect secret.` - the secret that you provided is incorrect.
+
+Request example:
+```
+{
+	"jsonrpc": "2.0",
+    "method": "init",
+    "params": {
+    	"secret": "hardcoded_secret",
+        "name": "AwesomePlugin
+    },
+    "id": 123
+}
+```
+Response example:
+```
+{
+	"jsonrpc": "2.0",
+    "id": 123,
+    "result": "success"
+}
+```
