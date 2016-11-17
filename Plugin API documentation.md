@@ -87,3 +87,33 @@ Response example:
     "result": "success"
 }
 ```
+
+unsubscribe
+---------
+* **Purpose:** unsubscribe from an event
+* **Parameters:**
+	* `name` - the event name
+* **Response:**
+	* `result == "success"`
+* **Errors:**
+	* No errors (yet) 
+
+Request example:
+```
+{
+	"jsonrpc": "2.0",
+    "method": "unsubscribe",
+    "params": {
+        "name": "ExampleEvent"
+    },
+    "id": 1338
+}
+```
+Response example:
+```
+{
+	"jsonrpc": "2.0",
+    "id": 1338,
+    "result": "success"
+}
+```
