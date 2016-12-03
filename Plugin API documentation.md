@@ -59,10 +59,11 @@ Response example:
 The server acts mainly as a gateway that plugins use to talk to each other. The communications happens via events. A plugin can `subscribe` to an event, or `emit` it.
 
 **An example:**
-**Plugin A** subscribes to an event: `method: "subscribe"`, `params: {name: "ExampleEvent"}`
-**Plugin B** emits an event: `method: "emit"`, `params: {name: "ExampleEvent", whatever: "foo"}`
-**The server** calls a method on all of the subscribers (including Plugin A): `method: "event"`, with `params: {name: "ExampleEvent", whatever: "foo"}`
-**Plugin A** *(and the rest of the subscribers)* receives the call and does whatever it wants to.
+
+1. **Plugin A** subscribes to an event: `method: "subscribe"`, `params: {name: "ExampleEvent"}`
+2. **Plugin B** emits an event: `method: "emit"`, `params: {name: "ExampleEvent", whatever: "foo"}`
+3. **The server** calls a method on all of the subscribers (including Plugin A): `method: "event"`, with `params: {name: "ExampleEvent", whatever: "foo"}`
+4. **Plugin A** *(and the rest of the subscribers)* receives the call and does whatever it wants to.
 
 subscribe
 ---------
@@ -126,6 +127,9 @@ Response example:
 
 emit
 ----
+
+**WARNING:** this method is not finished yet and some things *will* change. For example, once the *default events* are documented this method will check if all the parameters required by them exist and will fail if they're not.
+
 * **Purpose:** emit an event
 * **Parameters:**
 	* `name` - the event name (some names will become reserved in the future for *default events*)
