@@ -58,6 +58,12 @@ Response example:
 
 The server acts mainly as a gateway that plugins use to talk to each other. The communications happens via events. A plugin can `subscribe` to an event, or `emit` it.
 
+**An example:**
+**Plugin A** subscribes to an event: `method: "subscribe"`, `params: {name: "ExampleEvent"}`
+**Plugin B** emits an event: `method: "emit"`, `params: {name: "ExampleEvent", whatever: "foo"}`
+**The server** calls a method on all of the subscribers (including Plugin A): `method: "event"`, with `params: {name: "ExampleEvent", whatever: "foo"}`
+**Plugin A** *(and the rest of the subscribers)* receives the call and does whatever it wants to.
+
 subscribe
 ---------
 * **Purpose:** subscribe to an event (after subscribing the server will push the events to you)
@@ -89,7 +95,7 @@ Response example:
 ```
 
 unsubscribe
----------
+-----------
 * **Purpose:** unsubscribe from an event
 * **Parameters:**
 	* `name` - the event name
@@ -114,6 +120,39 @@ Response example:
 {
 	"jsonrpc": "2.0",
     "id": 1338,
+    "result": "success"
+}
+```
+
+emit
+----
+* **Purpose:** emit an event
+* **Parameters:**
+	* `name` - the event name (some names will become reserved in the future for *default events*)
+	* any additional keys will be passed to the receiver
+* **Response:**
+	* `result == "success"`
+* **Errors:**
+	* No errors (yet) 
+
+Request example:
+```
+{
+	"jsonrpc": "2.0",
+    "method": "emit",
+    "params": {
+        "name": "ExampleEvent",
+        "additional": "data",
+        "whatever": "you want"
+    },
+    "id": 1221
+}
+```
+Response example:
+```
+{
+	"jsonrpc": "2.0",
+    "id": 1221,
     "result": "success"
 }
 ```
