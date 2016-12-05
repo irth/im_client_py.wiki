@@ -53,7 +53,6 @@ Response example:
 }
 ```
 
-
 ## Events
 
 The server acts mainly as a gateway that plugins use to talk to each other. The communications happens via events. A plugin can `subscribe` to an event, or `emit` it.
@@ -64,6 +63,15 @@ The server acts mainly as a gateway that plugins use to talk to each other. The 
 2. **Plugin B** emits an event: `method: "emit"`, `params: {name: "ExampleEvent", whatever: "foo"}`
 3. **The server** calls a method on all of the subscribers (including Plugin A): `method: "event"`, with `params: {name: "ExampleEvent", whatever: "foo"}`
 4. **Plugin A** *(and the rest of the subscribers)* receives the call and does whatever it wants to.
+
+### Reserved event names
+**`MESSAGE`**
+* **Purpose:** it should be emmited when a IM message is received by the plugin that handles the connection to a chat network.
+* **Required fields:**
+	* `from` - the sender (for now, it should be a string. In the future the server will handle contact lists, and it will be an ID)
+	* `to` - the recipient (a channel or a nick) (same thing as `from`)
+	* `text` - the message as plain text
+* **Future:** it will probably have some optional fields for rich messages (photos, voice, formatting). The plain text will always because it's something that every client can handle.
 
 subscribe
 ---------
@@ -127,12 +135,11 @@ Response example:
 
 emit
 ----
-
-**WARNING:** this method is not finished yet and some things *will* change. For example, once the *default events* are documented this method will check if all the parameters required by them exist and will fail if they're not.
-
 * **Purpose:** emit an event
 * **Parameters:**
 	* `name` - the event name (some names will become reserved in the future for *default events*)
+	  **WARNING**: Some events are required to have certain fields (for interoperability between plugins).  
+      Those events will always use UPPERCASE NAMES. Don't make your own event names all uppercase and you'll be fine.
 	* any additional keys will be passed to the receiver
 * **Response:**
 	* `result == "success"`
